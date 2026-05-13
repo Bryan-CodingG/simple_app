@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Asignación de Materias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- SECCIÓN DE LOGIN -->
+        <div id="login-section" class="auth-section">
+            <div class="auth-card">
+                <h1>🎓 Mi Escuela</h1>
+                <p class="subtitle">Sistema de Gestión de Materias</p>
+                
+                <form id="login-form">
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Nombre de usuario" 
+                        required
+                    >
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Contraseña" 
+                        required
+                    >
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                </form>
+
+                <p class="toggle-text">
+                    ¿No tienes cuenta? 
+                    <a onclick="toggleSignUp()">Regístrate aquí</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE REGISTRO -->
+        <div id="signup-section" class="auth-section hidden">
+            <div class="auth-card">
+                <h1>📝 Crear Cuenta</h1>
+                <p class="subtitle">Completa tus datos para registrarte</p>
+                
+                <form id="signup-form">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="Correo electrónico" 
+                        required
+                    >
+                    <input 
+                        type="text" 
+                        id="new-username" 
+                        placeholder="Nombre de usuario" 
+                        required
+                    >
+                    <input 
+                        type="password" 
+                        id="new-password" 
+                        placeholder="Contraseña (mín. 4 caracteres)" 
+                        required
+                    >
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                </form>
+
+                <p class="toggle-text">
+                    ¿Ya tienes cuenta? 
+                    <a onclick="toggleSignUp()">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard-section" class="dashboard hidden">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1>👋 Bienvenido</h1>
+                    <p id="user-name"></p>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- FORMULARIO PARA AGREGAR MATERIA -->
+                <div class="form-section">
+                    <h2>📚 Agregar Nueva Materia</h2>
+                    <form id="subject-form">
+                        <input 
+                            type="text" 
+                            id="subject-name" 
+                            placeholder="Nombre de la materia" 
+                            required
+                        >
+                        <input 
+                            type="text" 
+                            id="subject-teacher" 
+                            placeholder="Nombre del profesor" 
+                            required
+                        >
+                        <input 
+                            type="number" 
+                            id="subject-grade" 
+                            placeholder="Calificación (opcional)" 
+                            min="0" 
+                            max="100"
+                        >
+                        <button type="submit" class="btn-primary">Agregar Materia</button>
+                    </form>
+                </div>
+
+                <!-- LISTA DE MATERIAS -->
+                <div class="subjects-section">
+                    <h2>📖 Mis Materias</h2>
+                    <div id="subjects-list" class="subjects-list">
+                        <p class="empty-message">Cargando materias...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
